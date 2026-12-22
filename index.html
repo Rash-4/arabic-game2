@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رِحْلَةُ الضَّادِ | ابتدائية جويرية بنت الحارث - اليوم العالمي للغة العربية</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Amiri & Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0f1b2b',
+            navy: '#16263d',
+            slateRoyal: '#1c314e',
+            gold: '#d4af37',
+            goldLight: '#e8c566',
+            goldDark: '#a88425',
+            cream: '#fdf6e3',
+            parchment: '#f3e5c0',
+          },
+          fontFamily: {
+            amiri: ['Amiri', 'serif'],
+            cairo: ['Cairo', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-midnight: #0f1b2b;
+      --bg-navy: #16263d;
+      --bg-slate: #1c314e;
+      --gold: #d4af37;
+      --gold-light: #e8c566;
+      --gold-dark: #a88425;
+      --cream: #fdf6e3;
+      --parchment: #f3e5c0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-midnight);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Atmospheric Library Backdrop with Sunlight Beams from Lattice Window */
+    .library-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 55% 65% at 15% 32%, rgba(232, 197, 102, 0.28) 0%, rgba(212, 175, 55, 0.08) 40%, transparent 72%),
+        radial-gradient(circle at 50% 48%, rgba(232, 197, 102, 0.14) 0%, transparent 55%),
+        linear-gradient(125deg, rgba(28, 49, 78, 0.65) 0%, rgba(15, 27, 43, 0.94) 55%, #09121e 100%);
+    }
+
+    /* Diagonal golden sunlight rays */
+    .sun-beam {
+      position: fixed;
+      top: -15%;
+      left: -10%;
+      width: 65vw;
+      height: 120vh;
+      background: linear-gradient(122deg, rgba(253, 246, 227, 0.13) 0%, rgba(232, 197, 102, 0.05) 35%, transparent 68%);
+      transform: skewX(-18deg);
+      pointer-events: none;
+      z-index: 1;
+      animation: beamPulse 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes beamPulse {
+      from { opacity: 0.7; }
+      to { opacity: 1; }
+    }
+
+    /* Ornate Golden Outer Frame */
+    .ornate-frame {
+      position: fixed;
+      inset: 8px;
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      border-radius: 18px;
+      pointer-events: none;
+      z-index: 30;
+      box-shadow: inset 0 0 0 4px rgba(15, 27, 43, 0.35), inset 0 0 0 5px rgba(232, 197, 102, 0.2);
+    }
+
+    /* Metallic Gold Ribbon Banner */
+    .gold-ribbon {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(180deg, #f3e5c0 0%, #e8c566 28%, #d4af37 65%, #a88425 100%);
+      color: #0f1b2b;
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      padding: 10px 34px;
+      border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      border: 1.5px solid #fdf6e3;
+    }
+
+    .gold-ribbon::before,
+    .gold-ribbon::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      width: 24px;
+      height: 100%;
+      background: linear-gradient(180deg, #b89128 0%, #8a6a19 100%);
+      z-index: -1;
+      border-radius: 4px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+    }
+    .gold-ribbon::before { right: -14px; transform: skewY(14deg); }
+    .gold-ribbon::after { left: -14px; transform: skewY(-14deg); }
+
+    /* Navy Pill Badge with Gold Border */
+    .navy-pill {
+      background: linear-gradient(180deg, rgba(22, 38, 61, 0.94) 0%, rgba(15, 27, 43, 0.96) 100%);
+      border: 1.5px solid var(--gold);
+      color: var(--cream);
+      border-radius: 9999px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 0 10px rgba(212, 175, 55, 0.14);
+    }
+
+    /* Majestic Calligraphic Gold Title */
+    .hero-title {
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      background: linear-gradient(180deg, #fff9e6 0%, #e8c566 38%, #d4af37 72%, #9d791e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(212, 175, 55, 0.45)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+      line-height: 1.15;
+    }
+
+    /* Glowing Name Input Box */
+    .name-input-ornate {
+      background: linear-gradient(180deg, rgba(15, 27, 43, 0.95) 0%, rgba(22, 38, 61, 0.95) 100%);
+      border: 2px solid var(--gold);
+      color: var(--cream);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.5),
+        inset 0 0 16px rgba(212, 175, 55, 0.14),
+        0 0 0 4px rgba(212, 175, 55, 0.08);
+      transition: all 0.25s ease;
+    }
+    .name-input-ornate::placeholder {
+      color: rgba(243, 229, 192, 0.65);
+    }
+    .name-input-ornate:focus {
+      outline: none;
+      border-color: #fdf6e3;
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.6),
+        0 0 22px rgba(232, 197, 102, 0.45),
+        inset 0 0 12px rgba(232, 197, 102, 0.2);
+    }
+
+    /* Ornate Metallic Gold Dual Journey Buttons */
+    .btn-journey {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f3e5c0 0%, #e0ba58 28%, #c99d31 68%, #9c761d 100%);
+      color: #0f1b2b;
+      border: 2px solid #fdf6e3;
+      border-radius: 18px;
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 2px rgba(15, 27, 43, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+      cursor: pointer;
+    }
+    .btn-journey::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      background-image:
+        linear-gradient(45deg, #0f1b2b 25%, transparent 25%, transparent 75%, #0f1b2b 75%),
+        linear-gradient(-45deg, #0f1b2b 25%, transparent 25%, transparent 75%, #0f1b2b 75%);
+      background-size: 20px 20px;
+      pointer-events: none;
+    }
+    .btn-journey:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow:
+        0 18px 34px rgba(0, 0, 0, 0.65),
+        0 0 26px rgba(232, 197, 102, 0.45),
+        inset 0 0 0 2px rgba(15, 27, 43, 0.35);
+      filter: brightness(1.05);
+    }
+    .btn-journey:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Parchment Card for Quiz & Certificate */
+    .parchment-panel {
+      background: linear-gradient(165deg, #fffdf7 0%, #fdf6e3 60%, #f3e5c0 100%);
+      color: #0f1b2b;
+      border: 2.5px solid var(--gold);
+      border-radius: 22px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 4px rgba(253, 246, 227, 0.9),
+        inset 0 0 0 6px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Grade Chapter Card */
+    .grade-card {
+      background: linear-gradient(160deg, rgba(28, 49, 78, 0.92) 0%, rgba(15, 27, 43, 0.97) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.6);
+      border-radius: 20px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .grade-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-light);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.6), 0 0 22px rgba(232, 197, 102, 0.3);
+    }
+
+    /* Quiz Answer Option Button */
+    .option-btn {
+      background: #ffffff;
+      color: #0f1b2b;
+      border: 2px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 4px 12px rgba(15, 27, 43, 0.08);
+      transition: all 0.2s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: #fff9eb;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(212, 175, 55, 0.24);
+    }
+    .option-btn.correct {
+      background: linear-gradient(135deg, #1e6b52 0%, #14533f 100%) !important;
+      color: #fdf6e3 !important;
+      border-color: #d4af37 !important;
+      box-shadow: 0 0 20px rgba(30, 107, 82, 0.5) !important;
+    }
+    .option-btn.wrong {
+      background: linear-gradient(135deg, #8e2d2d 0%, #6d1f1f 100%) !important;
+      color: #fdf6e3 !important;
+      border-color: #e8c566 !important;
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    @keyframes dadFloat {
+      0%, 100% { transform: translateY(0px); filter: drop-shadow(0 8px 20px rgba(232, 197, 102, 0.45)); }
+      50% { transform: translateY(-6px); filter: drop-shadow(0 14px 32px rgba(243, 229, 192, 0.8)); }
+    }
+    .dad-float {
+      animation: dadFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .screen.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Particle & Confetti Canvases */
+    #dust-canvas, #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #dust-canvas { z-index: 2; }
+    #confetti-canvas { z-index: 50; }
+
+    /* Custom Toast Notification (No alert()) */
+    #toast {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      z-index: 60;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Print Styling for Certificate */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .library-backdrop, .sun-beam, .ornate-frame, #dust-canvas, #confetti-canvas,
+      #top-controls, #cert-actions, footer { display: none !important; }
+      .screen { display: none !important; }
+      #screen-victory { display: block !important; padding: 0 !important; }
+      .parchment-panel {
+        box-shadow: none !important;
+        border: 4px double #a88425 !important;
+        margin: 0 auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+  <!-- Background layers -->
+  <div class="library-backdrop"></div>
+  <div class="sun-beam"></div>
+  <div class="ornate-frame"></div>
+
+  <!-- Subtle Mashrabiya Lattice Arch SVG on Left Side -->
+  <svg class="fixed top-0 left-0 h-full w-48 sm:w-72 md:w-96 opacity-15 pointer-events-none z-0" viewBox="0 0 320 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 700V220C20 110 95 20 160 20C225 20 300 110 300 220V700" stroke="#e8c566" stroke-width="4"/>
+    <path d="M40 700V230C40 135 105 55 160 55C215 55 280 135 280 230V700" stroke="#d4af37" stroke-width="2" stroke-dasharray="10 6"/>
+    <g stroke="#e8c566" stroke-width="1.2">
+      <line x1="60" y1="140" x2="260" y2="340"/>
+      <line x1="60" y1="240" x2="260" y2="440"/>
+      <line x1="60" y1="340" x2="260" y2="540"/>
+      <line x1="60" y1="440" x2="260" y2="640"/>
+      <line x1="260" y1="140" x2="60" y2="340"/>
+      <line x1="260" y1="240" x2="60" y2="440"/>
+      <line x1="260" y1="340" x2="60" y2="540"/>
+      <line x1="260" y1="440" x2="60" y2="640"/>
+    </g>
+    <circle cx="160" cy="180" r="46" stroke="#fdf6e3" stroke-width="1.5"/>
+    <circle cx="160" cy="180" r="26" stroke="#d4af37" stroke-width="1.5"/>
+  </svg>
+
+  <!-- Subtle Bookshelf Silhouette on Right Side -->
+  <svg class="fixed bottom-0 right-0 h-80 sm:h-96 w-48 sm:w-72 opacity-15 pointer-events-none z-0" viewBox="0 0 260 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="20" y="20" width="220" height="340" rx="8" stroke="#d4af37" stroke-width="2"/>
+    <line x1="20" y1="120" x2="240" y2="120" stroke="#e8c566" stroke-width="2"/>
+    <line x1="20" y1="220" x2="240" y2="220" stroke="#e8c566" stroke-width="2"/>
+    <rect x="38" y="46" width="22" height="74" rx="2" fill="#d4af37"/>
+    <rect x="65" y="54" width="18" height="66" rx="2" fill="#e8c566"/>
+    <rect x="88" y="42" width="24" height="78" rx="2" fill="#a88425"/>
+    <rect x="132" y="148" width="22" height="72" rx="2" fill="#d4af37"/>
+    <rect x="159" y="138" width="20" height="82" rx="2" fill="#e8c566"/>
+    <rect x="184" y="152" width="26" height="68" rx="2" fill="#a88425"/>
+  </svg>
+
+  <!-- Floating Dust & Confetti Canvases -->
+  <canvas id="dust-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Friendly Toast Notification -->
+  <div id="toast" class="navy-pill px-5 py-2.5 text-sm sm:text-base font-bold text-goldLight flex items-center gap-2 shadow-2xl">
+    <span>✨</span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Top Utility Controls (Home / Sound) -->
+  <div id="top-controls" class="relative z-40 w-full max-w-5xl mx-auto px-5 pt-5 flex items-center justify-between">
+    <button onclick="goHome()" class="navy-pill px-3.5 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1.5 hover:border-cream transition cursor-pointer">
+      <span>🏛️</span>
+      <span>الرئيسية</span>
+    </button>
+
+    <button onclick="toggleSound()" class="navy-pill px-3.5 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1.5 hover:border-cream transition cursor-pointer">
+      <span id="sound-icon">🔊</span>
+      <span id="sound-label">الصوت</span>
+    </button>
+  </div>
+
+  <!-- Main Content -->
+  <main class="relative z-20 flex-1 w-full max-w-4xl mx-auto px-4 py-4 flex flex-col justify-center">
+
+    <!-- ======================================================
+         SCREEN 1: LANDING (Matches Uploaded Image Layout)
+         ====================================================== -->
+    <section id="screen-home" class="screen active">
+      <div class="flex flex-col items-center text-center py-2 sm:py-4">
+
+        <!-- School Ribbon Banner -->
+        <div class="mb-4 relative z-10">
+          <div class="gold-ribbon text-xl sm:text-2xl md:text-3xl tracking-wide">
+            ابتدائية جويرية بنت الحارث
+          </div>
+        </div>
+
+        <!-- Initiative & Principal Pill Badges -->
+        <div class="flex flex-col items-center gap-2 mb-5 w-full max-w-md">
+          <div class="navy-pill px-6 py-1.5 text-sm sm:text-base font-bold w-fit">
+            منفذة المبادرة: <span class="text-goldLight">أ/ خيرية السعيد</span>
+          </div>
+          <div class="navy-pill px-6 py-1.5 text-sm sm:text-base font-bold w-fit">
+            قائدة المدرسة: <span class="text-goldLight">أ/ عائشة السلمي</span>
+          </div>
+        </div>
+
+        <!-- Ornate Open Book & Glowing Dad Emblem -->
+        <div class="dad-float relative mb-1 select-none">
+          <svg class="w-40 h-28 sm:w-48 sm:h-32 mx-auto" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fff9e6"/>
+                <stop offset="45%" stop-color="#e8c566"/>
+                <stop offset="100%" stop-color="#a88425"/>
+              </linearGradient>
+            </defs>
+            <!-- Open Book -->
+            <path d="M110 118C88 104 52 102 22 110V62C52 54 88 56 110 70C132 56 168 54 198 62V110C168 102 132 104 110 118Z" fill="#16263d" stroke="url(#goldGrad)" stroke-width="3"/>
+            <path d="M110 118V70" stroke="url(#goldGrad)" stroke-width="2.5"/>
+            <path d="M34 72C58 67 84 68 102 78M34 86C58 81 84 82 102 92M186 72C162 67 136 68 118 78M186 86C162 81 136 82 118 92" stroke="#e8c566" stroke-width="1.2" opacity="0.65"/>
+            <!-- Soft radial aura behind letter Dad -->
+            <circle cx="110" cy="48" r="36" fill="#e8c566" opacity="0.16"/>
+            <!-- Letter Dad -->
+            <text x="110" y="64" text-anchor="middle" font-family="Amiri, serif" font-weight="700" font-size="78" fill="url(#goldGrad)">ض</text>
+          </svg>
+        </div>
+
+        <!-- Hero Title -->
+        <h1 class="hero-title text-5xl sm:text-6xl md:text-7xl mb-2 px-2">
+          رِحْلَةُ الضَّادِ
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="font-amiri text-xl sm:text-2xl text-cream/95 mb-1 drop-shadow">
+          رحلةٌ مع الحكيم عبر عصور لغتنا العربية
+        </p>
+        <p class="text-sm sm:text-base font-bold text-goldLight mb-6">
+          اكتب اسمك باللغة العربية... لغتنا حيّة
+        </p>
+
+        <!-- Player Name Input -->
+        <div class="w-full max-w-md mb-5 px-2">
+          <input
+            id="player-name-input"
+            type="text"
+            maxlength="40"
+            placeholder="اسمك بالعربية"
+            class="name-input-ornate w-full text-center text-lg sm:text-xl font-bold rounded-full py-3.5 px-6"
+          />
+        </div>
+
+        <!-- Dual Journey Buttons -->
+        <div class="grid grid-cols-2 gap-3.5 sm:gap-5 w-full max-w-lg px-2 mb-6">
+          <button onclick="startKidsJourney()" class="btn-journey py-4 px-3 sm:px-6 text-center">
+            <div class="relative z-10 font-amiri text-2xl sm:text-3xl font-bold leading-tight">
+              رحلة الصغار
+            </div>
+            <div class="relative z-10 text-xs sm:text-sm font-bold opacity-90 mt-1">
+              المرحلة الابتدائية
+            </div>
+          </button>
+
+          <button onclick="startAdultsJourney()" class="btn-journey py-4 px-3 sm:px-6 text-center">
+            <div class="relative z-10 font-amiri text-2xl sm:text-3xl font-bold leading-tight">
+              رحلة الكبار
+            </div>
+            <div class="relative z-10 text-xs sm:text-sm font-bold opacity-90 mt-1">
+              منسوبات المدرسة
+            </div>
+          </button>
+        </div>
+
+        <!-- Footer Badge -->
+        <div class="text-xs sm:text-sm font-bold text-parchment/85 tracking-wide">
+          اليوم العالمي للغة العربية • 18 ديسمبر
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SCREEN 2: GRADE SELECTION (Grades 1 to 6)
+         ====================================================== -->
+    <section id="screen-grades" class="screen">
+      <div class="text-center mb-6">
+        <span class="navy-pill px-4 py-1 text-xs sm:text-sm font-bold text-goldLight inline-block mb-3">
+          مرحباً يا <span id="greeting-name-grades">بطل</span> ✨
+        </span>
+        <h2 class="hero-title text-3xl sm:text-5xl mb-2">اختر صفّك الدراسي</h2>
+        <p class="text-parchment/85 text-sm sm:text-base">كل صف يحتوي على 8 تحديات ممتعة من إعداد الحكيم</p>
+      </div>
+
+      <div id="grades-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 max-w-4xl mx-auto mb-6">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="text-center">
+        <button onclick="goHome()" class="navy-pill px-6 py-2.5 text-sm font-bold text-goldLight hover:border-cream transition cursor-pointer">
+          → العودة للشاشة الرئيسية
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SCREEN 3: QUIZ GAMEPLAY WITH "الحكيم"
+         ====================================================== -->
+    <section id="screen-quiz" class="screen">
+      <div class="max-w-3xl mx-auto">
+        <!-- Top HUD -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
+          <div class="flex items-center gap-2">
+            <button id="back-from-quiz-btn" onclick="handleBackFromQuiz()" class="navy-pill px-3.5 py-1.5 text-xs sm:text-sm font-bold text-goldLight cursor-pointer">
+              → رجوع
+            </button>
+            <span id="quiz-title-badge" class="navy-pill px-4 py-1.5 text-xs sm:text-sm font-bold text-cream">
+              الصف الأول
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="navy-pill px-3 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <span>⏱️</span>
+              <span id="timer-text" class="text-goldLight tabular-nums">30</span>
+              <button onclick="toggleTimerPause()" id="timer-pause-btn" class="text-xs opacity-80 hover:opacity-100 mr-1 cursor-pointer" title="إيقاف/تشغيل المؤقت">⏸</button>
+            </div>
+            <div class="navy-pill px-3 py-1.5 text-xs sm:text-sm font-bold">
+              <span id="progress-text" class="text-goldLight">1 / 8</span>
+            </div>
+            <div class="navy-pill px-3 py-1.5 text-xs sm:text-sm font-bold text-goldLight">
+              ⭐ <span id="score-text">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Golden Path Progress Bar -->
+        <div class="w-full h-3 rounded-full bg-navy border border-gold/50 overflow-hidden mb-5 p-0.5 shadow-inner">
+          <div id="progress-bar" class="h-full rounded-full bg-gradient-to-l from-cream via-goldLight to-goldDark transition-all duration-500" style="width: 12.5%;"></div>
+        </div>
+
+        <!-- Parchment Question Panel -->
+        <div class="parchment-panel p-5 sm:p-8 relative">
+          <!-- Sage Guide Row -->
+          <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-gold/30">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-navy to-midnight border-2 border-gold flex items-center justify-center text-2xl shadow-md shrink-0">
+                🧙‍♂️
+              </div>
+              <div>
+                <div class="font-bold text-sm text-midnight">الحكيم</div>
+                <div id="sage-speech" class="text-xs sm:text-sm text-goldDark font-bold">فكّر جيداً واختر الإجابة الصحيحة يا بطل!</div>
+              </div>
+            </div>
+            <span id="question-skill" class="hidden sm:inline-block px-3 py-1 rounded-full bg-midnight/10 border border-gold/40 text-midnight text-xs font-bold">
+              مهارة لغوية
+            </span>
+          </div>
+
+          <!-- Question Text -->
+          <div class="flex items-start justify-between gap-3 mb-6">
+            <h3 id="question-text" class="font-amiri text-2xl sm:text-3xl font-bold text-midnight leading-relaxed flex-1">
+              السؤال يظهر هنا...
+            </h3>
+            <span id="question-emoji" class="text-4xl sm:text-5xl select-none shrink-0">📜</span>
+          </div>
+
+          <!-- Answer Options -->
+          <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Feedback / Explanation Box -->
+          <div id="feedback-box" class="hidden rounded-2xl p-4 border-2 mb-4">
+            <div class="flex items-start gap-3">
+              <span id="feedback-icon" class="text-2xl sm:text-3xl">✨</span>
+              <div>
+                <p id="feedback-title" class="font-bold text-base sm:text-lg mb-0.5"></p>
+                <p id="feedback-note" class="text-sm sm:text-base opacity-90"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Next Button -->
+          <div class="flex justify-end">
+            <button id="next-btn" onclick="nextQuestion()" class="hidden btn-journey py-2.5 px-7 text-base sm:text-lg font-bold items-center gap-2">
+              <span id="next-btn-label" class="relative z-10">السؤال التالي</span>
+              <span class="relative z-10">←</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SCREEN 4: CERTIFICATE ("وسام بطل لغة الضاد")
+         ====================================================== -->
+    <section id="screen-victory" class="screen">
+      <div class="max-w-2xl mx-auto">
+        <div class="parchment-panel p-6 sm:p-10 text-center relative">
+          <div class="text-xs sm:text-sm font-bold text-goldDark mb-1">ابتدائية جويرية بنت الحارث</div>
+          <div class="inline-block px-4 py-1 rounded-full bg-midnight text-goldLight text-xs sm:text-sm font-bold border border-gold mb-4">
+            اليوم العالمي للغة العربية • 18 ديسمبر
+          </div>
+
+          <!-- Medal -->
+          <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-slateRoyal to-midnight border-4 border-gold shadow-xl flex items-center justify-center mb-3">
+            <span class="font-amiri text-6xl font-bold text-goldLight leading-none">ض</span>
+          </div>
+
+          <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-midnight mb-1">
+            وسام بطل لغة الضاد
+          </h2>
+          <p class="text-sm sm:text-base text-midnight/80 mb-3">
+            تتشرف إدارة المدرسة بمنح هذا الوسام للمبدع/ـة:
+          </p>
+
+          <div id="cert-player-name" class="font-amiri text-3xl sm:text-4xl font-bold text-goldDark border-b-2 border-gold/60 inline-block px-8 pb-1 mb-3">
+            اسم اللاعب
+          </div>
+
+          <div id="cert-journey-label" class="text-base sm:text-lg font-bold text-midnight mb-3">
+            الصف الأول الابتدائي
+          </div>
+
+          <!-- Stars -->
+          <div id="cert-stars" class="flex justify-center gap-2 text-4xl mb-4">
+            <span>⭐</span><span>⭐</span><span>⭐</span>
+          </div>
+
+          <!-- Score -->
+          <div class="inline-flex items-center gap-3 px-6 py-2.5 rounded-2xl bg-midnight/10 border border-gold/50 mb-4">
+            <span class="font-bold text-midnight">النتيجة النهائية:</span>
+            <span id="cert-score" class="text-2xl font-extrabold text-midnight">8 / 8</span>
+          </div>
+
+          <p id="cert-message" class="font-amiri text-lg sm:text-xl text-midnight/90 max-w-md mx-auto mb-6">
+            أحسنت! لقد أتممت رحلة الضاد بكل تميّز واقتدار.
+          </p>
+
+          <!-- Signatures -->
+          <div class="grid grid-cols-2 gap-4 pt-4 border-t border-gold/40 text-xs sm:text-sm font-bold text-midnight mb-6">
+            <div>
+              <div class="text-goldDark">منفذة المبادرة</div>
+              <div>أ/ خيرية السعيد</div>
+            </div>
+            <div>
+              <div class="text-goldDark">قائدة المدرسة</div>
+              <div>أ/ عائشة السلمي</div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div id="cert-actions" class="flex flex-wrap justify-center gap-3">
+            <button onclick="window.print()" class="btn-journey px-6 py-2.5 text-sm sm:text-base font-bold">
+              <span class="relative z-10">🖨️ طباعة الشهادة</span>
+            </button>
+            <button onclick="replayJourney()" class="navy-pill px-5 py-2.5 text-sm sm:text-base font-bold text-goldLight cursor-pointer">
+              🔄 إعادة الرحلة
+            </button>
+            <button onclick="goHome()" class="px-5 py-2.5 rounded-full bg-white text-midnight border-2 border-gold/60 text-sm sm:text-base font-bold cursor-pointer">
+              🏛️ الرئيسية
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="relative z-20 text-center py-2.5 text-xs text-parchment/60">
+    ابتدائية جويرية بنت الحارث • اليوم العالمي للغة العربية (18 ديسمبر)
+  </footer>
+
+  <script>
+    // =========================================================
+    // 1. QUESTIONS DATA
+    //    Kids: Grades 1 to 6 (8 questions each)
+    //    Adults: School Staff (10 questions)
+    // =========================================================
+    const KIDS_GRADES = [
+      {
+        id: 1, title: "الصف الأول الابتدائي", short: "الصف الأول", icon: "🌱",
+        subtitle: "الحروف وحرف الضاد والمدود البسيطة",
+        questions: [
+          { skill: "الحرف الأول", emoji: "🦁", q: "ما الحرف الذي تبدأ به كلمة (أَسَد)؟", o: ["أ", "ب", "ت", "د"], a: 0, n: "رائع! كلمة أَسَد تبدأ بحرف الألف (أ)." },
+          { skill: "حرف الضاد", emoji: "🐸", q: "أي كلمة تحتوي على حرف الضاد (ض)؟", o: ["قِطَّة", "ضِفْدَع", "شَمْس", "بَيْت"], a: 1, n: "أحسنت! ضِفْدَع تبدأ بحرف الضاد، رمز لغتنا العربية." },
+          { skill: "التمييز البصري", emoji: "🦆", q: "ما الحرف الذي تبدأ به كلمة (بَطَّة)؟", o: ["ن", "ي", "ب", "ف"], a: 2, n: "ممتاز! حرف الباء له نقطة واحدة في الأسفل." },
+          { skill: "الكلمات والصور", emoji: "🌙", q: "اختر الكلمة التي تدل على الصورة:", o: ["بَحْر", "قَمَر", "شَجَر", "كِتَاب"], a: 1, n: "جميل جداً! هذا هو القَمَر المنير." },
+          { skill: "عدد الحروف", emoji: "✏️", q: "كم عدد حروف كلمة (قَلَم)؟", o: ["2", "3", "4", "5"], a: 1, n: "بطل! ق - ل - م = 3 حروف." },
+          { skill: "الحرف الأخير", emoji: "🏠", q: "بأي حرف تنتهي كلمة (بَيْت)؟", o: ["ب", "ي", "ت", "ث"], a: 2, n: "صحيح! تنتهي كلمة بَيْت بحرف التاء المفتوحة (ت)." },
+          { skill: "المذكر والمؤنث", emoji: "👧", q: "ماذا نقول عندما نشير إلى البنت؟", o: ["هَذَا", "هَذِهِ", "أَنَا", "نَحْنُ"], a: 1, n: "ممتاز! نستخدم (هَذِهِ) للمؤنث." },
+          { skill: "المدّ بالألف", emoji: "🚪", q: "أي كلمة فيها صوت مدّ بالألف؟", o: ["بَاب", "دُب", "فِيل", "قِط"], a: 0, n: "أحسنت! كلمة (بَاب) فيها مدّ بالألف." }
+        ]
+      },
+      {
+        id: 2, title: "الصف الثاني الابتدائي", short: "الصف الثاني", icon: "🌿",
+        subtitle: "الحركات والمدود والتنوين",
+        questions: [
+          { skill: "مدّ الألف", emoji: "🚪", q: "أي كلمة تحتوي على مدّ بالألف؟", o: ["بَاب", "بَيْت", "كُرَة", "فِيل"], a: 0, n: "صحيح! في كلمة (بَاب) الألف ساكنة وقبلها فتحة." },
+          { skill: "مدّ الياء", emoji: "🐘", q: "ما نوع المدّ في كلمة (فِيل)؟", o: ["مد بالألف", "مد بالواو", "مد بالياء", "لا يوجد مد"], a: 2, n: "رائع! (فِيل) تحتوي على مدّ بالياء." },
+          { skill: "الحركات", emoji: "🌧️", q: "ما الحركة التي تنطق بضمّ الشفتين؟", o: ["الفتحة", "الكسرة", "الضمة", "السكون"], a: 2, n: "أحسنت! الضمة (ـُ) تُنطق بضم الشفتين." },
+          { skill: "مدّ الواو", emoji: "💡", q: "اختر الكلمة التي تحتوي على مدّ بالواو:", o: ["نَار", "نُور", "نَمِر", "نِيل"], a: 1, n: "ممتاز! كلمة (نُور) فيها مدّ بالواو." },
+          { skill: "التنوين", emoji: "📚", q: "كيف نكتب (كِتَاب) بتنوين الضم؟", o: ["كِتَاباً", "كِتَابٍ", "كِتَابٌ", "كِتَابْ"], a: 2, n: "بارك الله فيك! تنوين الضم ضمتان فوق آخر حرف." },
+          { skill: "المثنى البسيط", emoji: "📖", q: "ما مثنى كلمة (قَلَم)؟", o: ["أَقْلَام", "قَلَمَان", "قَلَم", "قَلَمَة"], a: 1, n: "صحيح! المثنى يدل على اثنين: قَلَمَان." },
+          { skill: "التحليل الصوتي", emoji: "🍎", q: "أي حرف في كلمة (مَدْرَسَة) عليه سكون؟", o: ["الميم", "الدال", "الراء", "السين"], a: 1, n: "رائع! حرف الدال (دْ) هو الحرف الساكن." },
+          { skill: "التنوين بالفتح", emoji: "⭐", q: "اختر الكلمة المكتوبة بتنوين الفتح الصحيح:", o: ["وَلَدًا", "وَلَدٍ", "وَلَدٌ", "وَلَدْ"], a: 0, n: "ممتاز! تنوين الفتح يُزاد بعده ألف في كلمة (وَلَدًا)." }
+        ]
+      },
+      {
+        id: 3, title: "الصف الثالث الابتدائي", short: "الصف الثالث", icon: "🌸",
+        subtitle: "اللام الشمسية والقمرية والتاء",
+        questions: [
+          { skill: "اللام الشمسية", emoji: "☀️", q: "أي كلمة تبدأ بلامٍ شمسية (تُكتب ولا تُنطق)؟", o: ["القَمَر", "الشَّمْس", "البَحْر", "الكِتَاب"], a: 1, n: "أحسنت! اللام في (الشَّمْس) لام شمسية." },
+          { skill: "اللام القمرية", emoji: "🌊", q: "أي كلمة تبدأ بلامٍ قمرية (تُكتب وتُنطق)؟", o: ["التُّفَّاح", "الدَّرْس", "البَحْر", "السَّمَاء"], a: 2, n: "ممتاز! اللام في (البَحْر) قمرية وعليها سكون." },
+          { skill: "التاء المربوطة", emoji: "🏫", q: "أي كلمة مكتوبة بشكل صحيح بالتاء المربوطة؟", o: ["مَدْرَسَت", "مَدْرَسَة", "مَدْرَسَه", "مَدْرَسَتً"], a: 1, n: "رائع! (مَدْرَسَة) تنتهي بتاء مربوطة." },
+          { skill: "التاء المفتوحة", emoji: "🏠", q: "اختر الكلمة التي تنتهي بتاء مفتوحة:", o: ["وَرْدَة", "شَجَرَة", "بَيْت", "مَكْتَبَة"], a: 2, n: "بطل! (بَيْت) تنتهي بتاء مفتوحة." },
+          { skill: "اللام القمرية", emoji: "🍯", q: "ما نوع اللام في كلمة (العَسَل)؟", o: ["شمسية", "قمرية", "لا توجد لام", "همزة قطع"], a: 1, n: "صحيح! حرف العين من حروف اللام القمرية." },
+          { skill: "الجمع", emoji: "🌳", q: "ما جمع كلمة (شَجَرَة)؟", o: ["شَجَرَتَان", "أَشْجَار", "شُجَيْرَة", "شَجِر"], a: 1, n: "أحسنت! جمع (شَجَرَة) هو (أَشْجَار)." },
+          { skill: "الهمزة", emoji: "🦁", q: "ما نوع الهمزة في كلمة (أَحْمَد)؟", o: ["همزة وصل", "همزة قطع", "ألف لينة", "مدّ بالياء"], a: 1, n: "ممتاز! (أَحْمَد) تبدأ بهمزة قطع." },
+          { skill: "المرادف", emoji: "😊", q: "ما معنى كلمة (فَرِحَ)؟", o: ["حَزِنَ", "سَعِدَ", "غَضِبَ", "نَامَ"], a: 1, n: "رائع! فَرِحَ معناها سَعِدَ وابتهج." }
+        ]
+      },
+      {
+        id: 4, title: "الصف الرابع الابتدائي", short: "الصف الرابع", icon: "✨",
+        subtitle: "أقسام الكلمة والمفرد والمثنى والجمع",
+        questions: [
+          { skill: "أقسام الكلمة", emoji: "✍️", q: "ما نوع كلمة (يَكْتُبُ)؟", o: ["اسم", "فعل", "حرف", "ضمير"], a: 1, n: "ممتاز! (يَكْتُبُ) فعل مضارع." },
+          { skill: "حروف الجر", emoji: "📖", q: "أي من الكلمات التالية يُعدّ حرف جر؟", o: ["قَلَم", "ذَهَبَ", "فِي", "مَدْرَسَة"], a: 2, n: "رائع! (فِي) من حروف الجر." },
+          { skill: "جمع التكسير", emoji: "⭐", q: "ما جمع كلمة (نَجْم)؟", o: ["نَجْمَان", "نُجُوم", "نِجَام", "نَجْمَة"], a: 1, n: "أحسنت! جمع (نَجْم) هو (نُجُوم)." },
+          { skill: "تحديد الفعل", emoji: "🌴", q: "في جملة: (تُثْمِرُ النَّخْلَةُ تَمْرًا)، أين الفعل؟", o: ["تُثْمِرُ", "النَّخْلَةُ", "تَمْرًا", "لا يوجد"], a: 0, n: "بارك الله فيك! (تُثْمِرُ) هي الفعل." },
+          { skill: "المثنى", emoji: "📕", q: "ما مثنى كلمة (كِتَاب)؟", o: ["كُتُب", "كِتَابَان", "مَكْتَب", "كَاتِب"], a: 1, n: "صحيح! مثنى (كِتَاب) هو (كِتَابَان)." },
+          { skill: "الجملة الاسمية", emoji: "🌸", q: "أي جملة من الجمل التالية هي جملة اسمية؟", o: ["كَتَبَ الطَّالِبُ", "الوَرْدَةُ جَمِيلَةٌ", "اِقْرَأْ دَرْسَكَ", "يَلْعَبُ الوَلَدُ"], a: 1, n: "أحسنت! الجملة الاسمية تبدأ باسم." },
+          { skill: "الأضداد", emoji: "⚖️", q: "ما ضد كلمة (الشَّجَاعَة)؟", o: ["القُوَّة", "الجُبْن", "الكَرَم", "الصِّدْق"], a: 1, n: "ممتاز! ضد الشجاعة هو الجُبْن." },
+          { skill: "أسلوب النداء", emoji: "📣", q: "ما الأداة المناسبة للنداء في: (.... مُحَمَّدُ، أَقْبِلْ)؟", o: ["مَا", "هَلْ", "يَا", "لَنْ"], a: 2, n: "رائع! (يَا) هي أداة النداء." }
+        ]
+      },
+      {
+        id: 5, title: "الصف الخامس الابتدائي", short: "الصف الخامس", icon: "💎",
+        subtitle: "الإعراب وعلامات الترقيم والأساليب",
+        questions: [
+          { skill: "الجملة الاسمية", emoji: "🌤️", q: "في (السَّمَاءُ صَافِيَةٌ)، ما إعراب (السَّمَاءُ)؟", o: ["مبتدأ مرفوع", "خبر مرفوع", "فاعل مرفوع", "مفعول به"], a: 0, n: "أحسنت! الاسم في بداية الجملة الاسمية مبتدأ مرفوع." },
+          { skill: "الفاعل", emoji: "👧", q: "في (قَرَأَتْ سَارَةُ القِصَّةَ)، من هو الفاعل؟", o: ["قَرَأَتْ", "سَارَةُ", "القِصَّةَ", "لا يوجد"], a: 1, n: "رائع! (سَارَةُ) هي الفاعل المرفوع." },
+          { skill: "المفعول به", emoji: "⚽", q: "في (رَكَلَ اللَّاعِبُ الكُرَةَ)، ما إعراب (الكُرَةَ)؟", o: ["مبتدأ", "فاعل", "مفعول به منصوب", "اسم مجرور"], a: 2, n: "ممتاز! (الكُرَةَ) مفعول به منصوب بالفتحة." },
+          { skill: "علامات الترقيم", emoji: "❓", q: "العلامة المناسبة نهاية: (مَتَى يَحْتَفِلُ العَالَمُ بِاللُّغَةِ العَرَبِيَّةِ)", o: [".", "،", "؟", "!"], a: 2, n: "صحيح! الجملة سؤال فتُختم بعلامة استفهام (؟)." },
+          { skill: "أسلوب التعجب", emoji: "🎉", q: "العلامة المناسبة نهاية: (مَا أَجْمَلَ اللُّغَةَ العَرَبِيَّةَ)", o: ["!", ".", "؟", ":"], a: 0, n: "بطل! أسلوب التعجب يُختم بعلامة (!)." },
+          { skill: "جمع المذكر السالم", emoji: "👨‍🏫", q: "ما جمع المذكر السالم لكلمة (مُعَلِّم)؟", o: ["مُعَلِّمَات", "مُعَلِّمُون", "تَعْلِيم", "عُلَمَاء"], a: 1, n: "رائع! بزيادة واو ونون في حالة الرفع." },
+          { skill: "الأسماء الموصولة", emoji: "🔗", q: "اختر الاسم الموصول المناسب: (الطَّالِبُ .... اجْتَهَدَ نَجَحَ)", o: ["الَّتِي", "الَّذِي", "الَّذِينَ", "اللَّوَاتِي"], a: 1, n: "ممتاز! (الَّذِي) للمفرد المذكر." },
+          { skill: "المرادف", emoji: "🕊️", q: "ما مرادف كلمة (بَهِيجٌ)؟", o: ["حَزِين", "مُفْرِح", "بَطِيء", "غَاضِب"], a: 1, n: "أحسنت! البَهِيجُ يعني المشرق والمفرح." }
+        ]
+      },
+      {
+        id: 6, title: "الصف السادس الابتدائي", short: "الصف السادس", icon: "👑",
+        subtitle: "البلاغة والأمثال والنحو المتقدم",
+        questions: [
+          { skill: "البلاغة", emoji: "🌟", q: "ما الجمال في: (العِلْمُ نُورٌ يُضِيءُ الطَّرِيقَ)؟", o: ["تضاد", "تشبيه بليغ", "استفهام", "أمر"], a: 1, n: "رائع! شبّهت العبارة العلم بالنور." },
+          { skill: "كان وأخواتها", emoji: "⏳", q: "في (كَانَ الجَوُّ مُعْتَدِلًا)، ما إعراب (مُعْتَدِلًا)؟", o: ["اسم كان مرفوع", "خبر كان منصوب", "فاعل", "مبتدأ"], a: 1, n: "ممتاز! كان وأخواتها تنصب الخبر." },
+          { skill: "الأضداد", emoji: "⚖️", q: "ما ضد كلمة (التَّوَاضُع)؟", o: ["الكَرَم", "الصِّدْق", "التَّكَبُّر", "الشَّجَاعَة"], a: 2, n: "أحسنت! ضد التواضع هو التكبّر." },
+          { skill: "الأمثال العربية", emoji: "🌾", q: "أكمل المثل: «مَنْ جَدَّ وَجَدَ، وَمَنْ زَرَعَ ......»", o: ["نَامَ", "حَصَدَ", "رَحَلَ", "تَعِبَ"], a: 1, n: "بارك الله فيك! «ومن زرع حصد»." },
+          { skill: "لغة الضاد", emoji: "📜", q: "لماذا تُلقّب اللغة العربية بـ «لُغَةِ الضَّادِ»؟", o: ["لأنها تبدأ بحرف الضاد", "لتفرّدها بهذا الحرف العريق", "لأنها سهلة فقط", "لأنها بلا حركات"], a: 1, n: "رائع! سُمّيت لغة الضاد لتفرّدها بهذا الحرف." },
+          { skill: "إنّ وأخواتها", emoji: "💎", q: "في (إِنَّ اللُّغَةَ جَمِيلَةٌ)، ما حركة كلمة (اللُّغَةَ)؟", o: ["الضمة", "الفتحة", "الكسرة", "السكون"], a: 1, n: "صحيح! إنّ تنصب اسمها وعلامة نصبه الفتحة." },
+          { skill: "الأفعال الخمسة", emoji: "🏃", q: "أي فعل مما يلي من الأفعال الخمسة؟", o: ["يَكْتُبُ", "يَكْتُبُونَ", "كَتَبَ", "اُكْتُبْ"], a: 1, n: "ممتاز! كل مضارع اتصلت به واو الجماعة أو ألف الاثنين أو ياء المخاطبة." },
+          { skill: "الإملاء", emoji: "✒️", q: "كيف تُرسم الهمزة في كلمة (سُؤَال)؟", o: ["على ألف", "على واو", "على نبرة", "على السطر"], a: 1, n: "أحسنت! لأنها مفتوحة وما قبلها مضموم، والضمة أقوى." }
+        ]
+      }
+    ];
+
+    const ADULTS_JOURNEY = {
+      title: "رحلة الكبار (منسوبات المدرسة)",
+      questions: [
+        { skill: "تاريخ اللغة العربية", emoji: "📜", q: "في أي عام اعتمدت الأمم المتحدة اللغة العربية ضمن اللغات الرسمية؟", o: ["1960م", "1973م", "1985م", "1999م"], a: 1, n: "صحيح! اعتُمدت العربية لغة رسمية في 18 ديسمبر عام 1973م." },
+        { skill: "المعاجم العربية", emoji: "📚", q: "ما هو أول معجم عربي شامل أُلِّف في التاريخ؟", o: ["لسان العرب", "كتاب العين", "القاموس المحيط", "تاج العروس"], a: 1, n: "رائع! كتاب العين للخليل بن أحمد الفراهيدي هو أول معجم عربي." },
+        { skill: "فقه اللغة", emoji: "🖋️", q: "من مؤلف كتاب (لسان العرب) أشهر معاجم اللغة؟", o: ["ابن منظور", "سيبويه", "الجاحظ", "الأصمعي"], a: 0, n: "أحسنت! ابن منظور هو مؤلف المعجم الموسوعي (لسان العرب)." },
+        { skill: "الشعر العربي", emoji: "🌹", q: "من القائل: «أَنَا البَحْرُ فِي أَحْشَائِهِ الدُّرُّ كَامِنٌ»؟", o: ["أحمد شوقي", "حافظ إبراهيم", "المتنبي", "الأصمعي"], a: 1, n: "ممتاز! من قصيدة حافظ إبراهيم الخالدة في حب اللغة العربية." },
+        { skill: "البلاغة", emoji: "✨", q: "ما المحسّن البديعي في قوله تعالى: ﴿تَحْسَبُهُمْ أَيْقَاظًا وَهُمْ رُقُودٌ﴾؟", o: ["جناس", "طباق", "سجع", "تورية"], a: 1, n: "بارك الله فيك! بين (أيقاظ) و(رقود) طباق يبرز المعنى." },
+        { skill: "المفردات الفصيحة", emoji: "🌙", q: "ماذا يُسمّى وقتُ ما قبل طلوع الفجر بقليل؟", o: ["الضحى", "السَّحَر", "الغَسَق", "العَتَمَة"], a: 1, n: "صحيح! السَّحَر هو آخر الليل قُبيل الفجر." },
+        { skill: "أسماء الحيوان", emoji: "🐪", q: "ما هي (السَّفِينَةُ) التي لقّبها العرب بـ «سفينة الصحراء»؟", o: ["الخيل", "الإبل", "الغزال", "النعامة"], a: 1, n: "رائع! الإبل هي سفينة الصحراء." },
+        { skill: "الأمثال العربية", emoji: "⚖️", q: "متى يُضرب المثل العربي: «رَجَعَ بِخُفَّيْ حُنَيْنٍ»؟", o: ["عند النجاح", "عند الخيبة والخسارة", "عند الكرم", "عند السفر الطويل"], a: 1, n: "أحسنت! يُضرب لمن يعود خائباً دون تحقيق مبتغاه." },
+        { skill: "علوم النحو", emoji: "🏛️", q: "مَنِ العالم الذي يُعدّ واضع علم النحو بأمر من الإمام علي بن أبي طالب؟", o: ["أبو الأسود الدؤلي", "سيبويه", "ابن مالك", "الفراء"], a: 0, n: "ممتاز! أبو الأسود الدؤلي هو أول من وضع أسس علم النحو." },
+        { skill: "غنى المفردات", emoji: "💎", q: "كم عدد حروف الهجاء في اللغة العربية؟", o: ["26 حرفاً", "28 حرفاً", "30 حرفاً", "24 حرفاً"], a: 1, n: "رائع! تتكون اللغة العربية من 28 حرفاً هجائياً." }
+      ]
+    };
+
+    // =========================================================
+    // 2. SOUND EFFECTS (Web Audio API)
+    // =========================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, dur = 0.14, type = 'triangle', vol = 0.08, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        const t = ctx.currentTime + delay;
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+      } catch (e) {}
+    }
+
+    function sfxClick() { playTone(520, 0.08, 'triangle', 0.06); }
+    function sfxCorrect() {
+      playTone(523.25, 0.14, 'triangle', 0.09, 0);
+      playTone(659.25, 0.16, 'triangle', 0.09, 0.09);
+      playTone(783.99, 0.24, 'triangle', 0.1, 0.18);
+    }
+    function sfxWrong() {
+      playTone(250, 0.16, 'sawtooth', 0.05, 0);
+      playTone(200, 0.22, 'sawtooth', 0.05, 0.11);
+    }
+    function sfxVictory() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.25, 'triangle', 0.1, i * 0.12));
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundEnabled ? 'الصوت' : 'مكتوم';
+      if (soundEnabled) sfxClick();
+    }
+
+    // =========================================================
+    // 3. STATE & NAVIGATION
+    // =========================================================
+    let playerName = '';
+    let mode = 'kids'; // 'kids' | 'adults'
+    let currentGradeIndex = 0;
+    let activeQuestions = [];
+    let currentJourneyLabel = '';
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+
+    // Timer
+    let timerInterval = null;
+    let timeLeft = 30;
+    let timerPaused = false;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function readPlayerName() {
+      const val = document.getElementById('player-name-input').value.trim();
+      playerName = val || 'بطل لغة الضاد';
+      if (!val) showToast('يمكنك كتابة اسمك لتظهر الشهادة باسمك الجميل ✨');
+      return playerName;
+    }
+
+    function goHome() {
+      stopTimer();
+      sfxClick();
+      showScreen('screen-home');
+    }
+
+    function startKidsJourney() {
+      sfxClick();
+      mode = 'kids';
+      readPlayerName();
+      document.getElementById('greeting-name-grades').textContent = playerName;
+      renderGradesGrid();
+      showScreen('screen-grades');
+    }
+
+    function startAdultsJourney() {
+      sfxClick();
+      mode = 'adults';
+      readPlayerName();
+      activeQuestions = ADULTS_JOURNEY.questions;
+      currentJourneyLabel = ADULTS_JOURNEY.title;
+      startQuizSession();
+    }
+
+    function renderGradesGrid() {
+      const grid = document.getElementById('grades-grid');
+      grid.innerHTML = '';
+      KIDS_GRADES.forEach((g, idx) => {
+        const card = document.createElement('div');
+        card.className = 'grade-card p-5 text-center';
+        card.onclick = () => {
+          sfxClick();
+          currentGradeIndex = idx;
+          activeQuestions = g.questions;
+          currentJourneyLabel = g.title;
+          startQuizSession();
+        };
+        card.innerHTML = `
+          <div class="w-14 h-14 mx-auto mb-2.5 rounded-2xl bg-gold/15 border border-gold/50 flex items-center justify-center text-3xl">
+            ${g.icon}
+          </div>
+          <h3 class="font-amiri text-2xl font-bold text-goldLight mb-1">${g.short}</h3>
+          <p class="text-xs sm:text-sm text-parchment/80 mb-3">${g.subtitle}</p>
+          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-cream">
+            8 تحديات ←
+          </span>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function startQuizSession() {
+      currentQ = 0;
+      score = 0;
+      answered = false;
+      document.getElementById('quiz-title-badge').textContent = currentJourneyLabel;
+      loadQuestion();
+      showScreen('screen-quiz');
+    }
+
+    function handleBackFromQuiz() {
+      stopTimer();
+      sfxClick();
+      if (mode === 'kids') showScreen('screen-grades');
+      else showScreen('screen-home');
+    }
+
+    // Timer Functions
+    function startTimer() {
+      stopTimer();
+      timeLeft = 30;
+      timerPaused = false;
+      document.getElementById('timer-text').textContent = timeLeft;
+      document.getElementById('timer-pause-btn').textContent = '⏸';
+      timerInterval = setInterval(() => {
+        if (timerPaused || answered) return;
+        timeLeft--;
+        document.getElementById('timer-text').textContent = timeLeft;
+        if (timeLeft <= 0) {
+          stopTimer();
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function toggleTimerPause() {
+      if (answered) return;
+      timerPaused = !timerPaused;
+      document.getElementById('timer-pause-btn').textContent = timerPaused ? '▶️' : '⏸';
+      sfxClick();
+    }
+
+    function handleTimeout() {
+      answered = true;
+      const q = activeQuestions[currentQ];
+      const btns = document.querySelectorAll('#options-container .option-btn');
+      btns.forEach(b => (b.disabled = true));
+      btns[q.a].classList.add('correct');
+      sfxWrong();
+      document.getElementById('sage-speech').textContent = 'انتهى الوقت! لا بأس، تعلّم من الإجابة الصحيحة.';
+      const fb = document.getElementById('feedback-box');
+      fb.className = 'rounded-2xl p-4 border-2 mb-4 bg-amber-900/10 border-gold text-midnight';
+      document.getElementById('feedback-icon').textContent = '⏱️';
+      document.getElementById('feedback-title').textContent = `انتهى الوقت! الإجابة الصحيحة: «${q.o[q.a]}»`;
+      document.getElementById('feedback-note').textContent = q.n;
+      showNextButton();
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const q = activeQuestions[currentQ];
+      const total = activeQuestions.length;
+
+      document.getElementById('progress-text').textContent = `${currentQ + 1} / ${total}`;
+      document.getElementById('score-text').textContent = score;
+      document.getElementById('progress-bar').style.width = `${((currentQ + 1) / total) * 100}%`;
+      document.getElementById('question-skill').textContent = q.skill;
+      document.getElementById('question-emoji').textContent = q.emoji;
+      document.getElementById('question-text').textContent = q.q;
+      document.getElementById('sage-speech').textContent = 'فكّر جيداً واختر الإجابة الصحيحة يا ' + playerName + '!';
+
+      const box = document.getElementById('options-container');
+      box.innerHTML = '';
+      q.o.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn rounded-2xl p-4 text-right font-bold text-base sm:text-lg flex items-center gap-3 cursor-pointer';
+        btn.innerHTML = `
+          <span class="w-8 h-8 shrink-0 rounded-full bg-midnight/10 border border-gold/40 flex items-center justify-center text-sm font-extrabold text-midnight">
+            ${['أ', 'ب', 'ج', 'د'][i]}
+          </span>
+          <span>${opt}</span>
+        `;
+        btn.onclick = () => selectAnswer(i, btn);
+        box.appendChild(btn);
+      });
+
+      document.getElementById('feedback-box').className = 'hidden rounded-2xl p-4 border-2 mb-4';
+      const nb = document.getElementById('next-btn');
+      nb.classList.add('hidden');
+      nb.classList.remove('inline-flex');
+      startTimer();
+    }
+
+    function selectAnswer(idx, btnEl) {
+      if (answered) return;
+      answered = true;
+      stopTimer();
+
+      const q = activeQuestions[currentQ];
+      const btns = document.querySelectorAll('#options-container .option-btn');
+      btns.forEach(b => (b.disabled = true));
+
+      const fb = document.getElementById('feedback-box');
+      if (idx === q.a) {
+        score++;
+        document.getElementById('score-text').textContent = score;
+        btnEl.classList.add('correct');
+        sfxCorrect();
+        document.getElementById('sage-speech').textContent = 'أبدعت يا بطل! إجابة رائعة وموفّقة.';
+        fb.className = 'rounded-2xl p-4 border-2 mb-4 bg-emerald-900/10 border-emerald-700 text-emerald-950';
+        document.getElementById('feedback-icon').textContent = '🎉';
+        document.getElementById('feedback-title').textContent = 'إجابة صحيحة! أحسنت يا بطل لغة الضاد';
+        document.getElementById('feedback-note').textContent = q.n;
+        launchConfetti(42);
+      } else {
+        btnEl.classList.add('wrong');
+        btns[q.a].classList.add('correct');
+        sfxWrong();
+        document.getElementById('sage-speech').textContent = 'محاولة جميلة! تعلّمنا معاً معلومة جديدة.';
+        fb.className = 'rounded-2xl p-4 border-2 mb-4 bg-amber-900/10 border-gold text-midnight';
+        document.getElementById('feedback-icon').textContent = '💡';
+        document.getElementById('feedback-title').textContent = `الإجابة الصحيحة هي: «${q.o[q.a]}»`;
+        document.getElementById('feedback-note').textContent = q.n;
+      }
+
+      showNextButton();
+    }
+
+    function showNextButton() {
+      const nb = document.getElementById('next-btn');
+      const isLast = currentQ === activeQuestions.length - 1;
+      document.getElementById('next-btn-label').textContent = isLast ? 'عرض وسام الشهادة' : 'السؤال التالي';
+      nb.classList.remove('hidden');
+      nb.classList.add('inline-flex');
+    }
+
+    function nextQuestion() {
+      sfxClick();
+      if (currentQ < activeQuestions.length - 1) {
+        currentQ++;
+        loadQuestion();
+      } else {
+        showCertificate();
+      }
+    }
+
+    function showCertificate() {
+      stopTimer();
+      sfxVictory();
+      launchConfetti(130);
+      const total = activeQuestions.length;
+      const ratio = score / total;
+
+      document.getElementById('cert-player-name').textContent = playerName;
+      document.getElementById('cert-journey-label').textContent = currentJourneyLabel;
+      document.getElementById('cert-score').textContent = `${score} / ${total}`;
+
+      let stars = 1;
+      let msg = 'بداية طيبة! أعد المحاولة لتصل إلى أعلى الدرجات وتنال النجوم الكاملة.';
+      if (ratio >= 0.85) {
+        stars = 3;
+        msg = 'مذهل جداً! لقد أتممت رحلة الضاد ببراعة واستحققت الوسام الذهبي الكامل!';
+      } else if (ratio >= 0.55) {
+        stars = 2;
+        msg = 'عمل رائع ومتميّز! أنت قريب جداً من العلامة الكاملة يا بطل.';
+      }
+
+      document.getElementById('cert-stars').innerHTML = [1, 2, 3]
+        .map(n => `<span class="${n <= stars ? 'opacity-100' : 'opacity-25 grayscale'}">⭐</span>`)
+        .join('');
+      document.getElementById('cert-message').textContent = msg;
+
+      showScreen('screen-victory');
+    }
+
+    function replayJourney() {
+      sfxClick();
+      startQuizSession();
+    }
+
+    // =========================================================
+    // 4. FLOATING GOLDEN DUST & CONFETTI CANVASES
+    // =========================================================
+    const dustCanvas = document.getElementById('dust-canvas');
+    const dustCtx = dustCanvas.getContext('2d');
+    const confCanvas = document.getElementById('confetti-canvas');
+    const confCtx = confCanvas.getContext('2d');
+    let dust = [];
+    let confetti = [];
+    let confRunning = false;
+
+    function resizeCanvases() {
+      dustCanvas.width = confCanvas.width = window.innerWidth;
+      dustCanvas.height = confCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+
+    for (let i = 0; i < 42; i++) {
+      dust.push({
+        x: Math.random() * dustCanvas.width,
+        y: Math.random() * dustCanvas.height,
+        r: Math.random() * 2.4 + 0.8,
+        vy: -(Math.random() * 0.45 + 0.15),
+        vx: (Math.random() - 0.5) * 0.25,
+        a: Math.random() * 0.65 + 0.2
+      });
+    }
+
+    function animateDust() {
+      dustCtx.clearRect(0, 0, dustCanvas.width, dustCanvas.height);
+      dust.forEach(d => {
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.y < -10) {
+          d.y = dustCanvas.height + 10;
+          d.x = Math.random() * dustCanvas.width;
+        }
+        dustCtx.beginPath();
+        dustCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        dustCtx.fillStyle = `rgba(232, 197, 102, ${d.a})`;
+        dustCtx.fill();
+      });
+      requestAnimationFrame(animateDust);
+    }
+
+    function launchConfetti(count = 80) {
+      const colors = ['#e8c566', '#d4af37', '#fdf6e3', '#f3e5c0', '#1e6b52', '#a88425'];
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: Math.random() * confCanvas.width,
+          y: -20 - Math.random() * 100,
+          w: Math.random() * 9 + 5,
+          h: Math.random() * 6 + 3,
+          c: colors[Math.floor(Math.random() * colors.length)],
+          vy: Math.random() * 3.5 + 2.2,
+          vx: (Math.random() - 0.5) * 3,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 8
+        });
+      }
+      if (!confRunning) {
+        confRunning = true;
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+      confetti.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        confCtx.save();
+        confCtx.translate(p.x, p.y);
+        confCtx.rotate((p.rot * Math.PI) / 180);
+        confCtx.fillStyle = p.c;
+        confCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        confCtx.restore();
+      });
+      confetti = confetti.filter(p => p.y < confCanvas.height + 30);
+      if (confetti.length > 0) requestAnimationFrame(animateConfetti);
+      else {
+        confRunning = false;
+        confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+      }
+    }
+
+    window.addEventListener('load', () => {
+      animateDust();
+    });
+  </script>
+</body>
+</html>
